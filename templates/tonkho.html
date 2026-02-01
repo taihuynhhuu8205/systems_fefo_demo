@@ -1,0 +1,99 @@
+{% extends "layout.html" %}
+
+{% block title %}Tồn kho{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tonkho.css') }}">
+{% endblock %}
+
+{% block content %}
+<h2>📦 Danh sách tồn kho (FEFO)</h2>
+
+<!-- ===== FILTER KẾT HỢP ===== -->
+<div class="filter-box">
+
+    <!-- FILTER SẢN PHẨM -->
+    <label>
+        Sản phẩm:
+        <input type="text" id="productFilter" placeholder="Nhập tên sản phẩm">
+    </label>
+    <label>
+        Chọn sản phẩm:
+        <select id="productSelect" multiple>
+        </select>
+    </label>
+    <small>(Giữ Ctrl để chọn nhiều)</small>
+
+    <br><br>
+
+    <!-- FILTER FEFO -->
+    <label>
+        <input type="checkbox" class="fefo-filter" value="critical" checked>
+        ☠️ ≤ 3 ngày
+    </label>
+
+    <label>
+        <input type="checkbox" class="fefo-filter" value="danger" checked>
+        ⚠️ ≤ 7 ngày
+    </label>
+
+    <label>
+        <input type="checkbox" class="fefo-filter" value="warning" checked>
+        ⏳ ≤ 30 ngày
+    </label>
+
+    <label>
+        <input type="checkbox" class="fefo-filter" value="safe" checked>
+        ✅ An toàn
+    </label>
+
+</div>
+
+<table id="inventoryTable" border="1" width="100%" style="margin-top:15px">
+    <tr>
+        <th>Sản phẩm</th>
+        <th>Số lượng</th>
+        <th>Hạn sử dụng</th>
+        <th>Hạn dùng (%)</th>
+        <th>Ngày còn lại</th>
+        <th>Trạng thái</th>
+    </tr>
+
+    {% for item in inventory %}
+    <tr class="item {{ item.status }}" data-days="{{ item.days_left }}">
+        <td class="product">{{ item.product }}</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.expiry }}</td>
+        <td>{{ item.days_left }}</td>
+
+        <!-- PROGRESS -->
+        <td>
+            <div class="progress">
+                <div class="progress-bar"></div>
+            </div>
+        </td>
+
+        <td>
+            {% if item.status == 'critical' %}
+                ☠️ Nguy hiểm
+            {% elif item.status == 'danger' %}
+                ⚠️ Sắp hết hạn
+            {% elif item.status == 'warning' %}
+                ⏳ Theo dõi
+            {% else %}
+                ✅ An toàn
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>📊 Thống kê hàng sắp hết hạn</h3>
+<canvas id="expiryChart" height="120"></canvas>
+
+<h3>📦 FEFO theo sản phẩm</h3>
+<canvas id="productChart" height="140"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/tonkho.js') }}"></script>
+
+{% endblock %}

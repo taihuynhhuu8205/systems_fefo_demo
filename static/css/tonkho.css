@@ -1,0 +1,56 @@
+@keyframes blink {
+    0% { background-color: #f8d7da; }
+    50% { background-color: red; color: white; }
+    100% { background-color: #f8d7da; }
+}
+
+.critical {
+    animation: blink 1s infinite;
+    font-weight: bold;
+}
+
+/* ===== FILTER BOX ===== */
+.filter-box {
+    margin: 15px 0;
+    padding: 12px;
+    background-color: #f8f9fa;
+    border-radius: 6px;
+}
+
+.filter-box label {
+    margin-right: 15px;
+    font-weight: bold;
+}
+
+/* ===== PROGRESS BAR ===== */
+.progress {
+    width: 100%;
+    height: 16px;
+    background-color: #e5e7eb;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s ease;
+}
+
+/* MÀU THEO FEFO */
+.progress-bar.safe {
+    background-color: #22c55e;
+}
+
+.progress-bar.warning {
+    background-color: #eab308;
+}
+
+.progress-bar.danger {
+    background-color: #f97316;
+}
+
+.progress-bar.critical {
+    background-color: #ef4444;
+}
+

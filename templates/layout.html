@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}FEFO Warehouse{% endblock %}</title>
+
+    <!-- CSS chung -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+
+    <!-- CSS riêng từng trang -->
+    {% block css %}{% endblock %}
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        🏭 FEFO Warehouse
+    </div>
+
+    <nav class="menu">
+        <a href="/" class="{% if active_page == 'nhap' %}active{% endif %}">
+            📥 Nhập kho
+        </a>
+        <a href="/xuat" class="{% if active_page == 'xuat' %}active{% endif %}">
+            📤 Xuất kho
+        </a>
+        <a href="/tonkho" class="{% if active_page == 'tonkho' %}active{% endif %}">
+            📦 Tồn kho
+        </a>
+        <a href="/canhbao" class="{% if active_page == 'canhbao' %}active{% endif %}">
+            ⚠️ Cảnh báo
+        </a>
+    </nav>
+</header>
+
+<main class="content">
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>

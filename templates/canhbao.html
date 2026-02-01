@@ -1,0 +1,15 @@
+{% extends "layout.html" %}
+
+{% block title %}Cảnh báo{% endblock %}
+
+{% block content %}
+<h2>⚠️ Cảnh báo sắp hết hạn</h2>
+
+<ul>
+{% for item in warning_items %}
+    <li>{{ item.product }} – Hết hạn: {{ item.expiry }}</li>
+{% else %}
+    <li>Không có sản phẩm sắp hết hạn</li>
+{% endfor %}
+</ul>
+{% endblock %}

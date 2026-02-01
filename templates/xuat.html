@@ -1,0 +1,18 @@
+{% extends "layout.html" %}
+
+{% block title %}Xuất kho{% endblock %}
+
+{% block content %}
+<h2>📤 Xuất kho theo FEFO</h2>
+
+<form action="/export" method="post">
+    Tên sản phẩm:
+    <input name="product" required>
+
+    Số lượng xuất:
+    <input type="number" name="quantity" required>
+
+    <button type="submit">Xuất kho</button>
+</form>
+{% endblock %}
+

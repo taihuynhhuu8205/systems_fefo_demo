@@ -1,0 +1,142 @@
+/* ===== GIAO DIỆN CHUNG ===== */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* ===== HEADER CỐ ĐỊNH ===== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+
+    background-color: #1f2933;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 30px;
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+/* ===== LOGO ===== */
+.logo {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* ===== MENU ===== */
+.menu a {
+    color: #cfd8dc;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+.menu a:hover {
+    color: #ffffff;
+}
+
+/* ===== ACTIVE MENU ===== */
+.menu a.active {
+    color: #f1c40f;
+    border-bottom: 3px solid #f1c40f;
+    padding-bottom: 5px;
+}
+
+/* ===== NỘI DUNG ===== */
+.content {
+    padding: 90px 30px 30px 30px;
+}
+
+h1, h2, h3 {
+    color: #333;
+}
+
+hr {
+    margin: 25px 0;
+}
+
+/* ===== BẢNG TỒN KHO ===== */
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    border: 1px solid #999;
+    padding: 8px;
+    text-align: center;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+/* ===== MÀU FEFO ===== */
+.safe {
+    background-color: #d4edda; /* xanh */
+}
+
+.warning {
+    background-color: #fff3cd; /* vàng */
+}
+
+.danger {
+    background-color: #f8d7da; /* đỏ */
+}
+
+/* ===== CÁC MỨC FEFO ===== */
+.safe {
+    background-color: #d4edda;
+}
+
+.warning {
+    background-color: #fff3cd;
+}
+
+.danger {
+    background-color: #f8d7da;
+}
+
+
+/* ===== LEGEND CHÚ THÍCH ===== */
+.legend {
+    margin: 10px 0 20px 0;
+    font-size: 14px;
+}
+
+.legend-item {
+    display: inline-block;
+    width: 20px;
+    height: 12px;
+    margin: 0 5px 0 15px;
+    border: 1px solid #333;
+}
+
+.legend-item.green {
+    background-color: #d4edda;
+}
+
+.legend-item.yellow {
+    background-color: #fff3cd;
+}
+
+.legend-item.red {
+    background-color: #f8d7da;
+}
+
+/* ===== FORM ===== */
+form input, form button {
+    margin: 5px;
+    padding: 5px;
+}
+
+button {
+    cursor: pointer;
+}
