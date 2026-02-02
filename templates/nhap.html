@@ -1,20 +1,42 @@
 {% extends "layout.html" %}
 
 {% block title %}Nhập kho{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/nhap.css') }}">
+{% endblock %}
 
 {% block content %}
-<h2>📥 Nhập kho</h2>
+<div class="import-container">
+    <h2>📥 Nhập kho</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="toast {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
 
-<form action="/import" method="post">
-    Tên sản phẩm:
-    <input name="product" required>
+    <form action="/import" method="post" class="import-form">
+        <div class="form-group">
+            <label>Tên sản phẩm</label>
+            <input name="product" required>
+        </div>
 
-    Số lượng:
-    <input type="number" name="quantity" required>
+        <div class="form-group">
+            <label>Số lượng</label>
+            <input type="number" name="quantity" required>
+        </div>
 
-    Hạn sử dụng:
-    <input type="date" name="expiry" required>
+        <div class="form-group">
+            <label>Hạn sử dụng</label>
+            <input type="date" name="expiry" required>
+        </div>
 
-    <button type="submit">Nhập</button>
-</form>
+        <button type="submit" class="btn-submit">
+            Nhập kho
+        </button>
+    </form>
+</div>
 {% endblock %}

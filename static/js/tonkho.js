@@ -143,5 +143,12 @@ function updateProductChart() {
     );
 }
 
+
 // ===== RUN =====
 applyFilter();
+
+document.getElementById("btnExportPdf").addEventListener("click", () => {
+    window.location.href = "/export-pdf";
+});
+
+

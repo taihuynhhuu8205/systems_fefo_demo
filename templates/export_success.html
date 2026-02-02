@@ -1,0 +1,22 @@
+{% extends "layout.html" %}
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/xuat.css') }}">
+{% endblock %}
+{% block content %}
+
+<div class="success-box">
+    <h2>Xuất kho thành công</h2>
+    <p>Báo cáo PDF đang được tải xuống...</p>
+</div>
+
+<!-- TỰ ĐỘNG DOWNLOAD PDF -->
+<iframe src="/export-pdf" style="display:none;"></iframe>
+
+<script>
+    // Sau 3 giây quay về tồn kho
+    setTimeout(() => {
+        window.location.href = "/tonkho";
+    }, 3000);
+</script>
+
+{% endblock %}

@@ -1,18 +1,62 @@
 {% extends "layout.html" %}
 
 {% block title %}Xuất kho{% endblock %}
-
-{% block content %}
-<h2>📤 Xuất kho theo FEFO</h2>
-
-<form action="/export" method="post">
-    Tên sản phẩm:
-    <input name="product" required>
-
-    Số lượng xuất:
-    <input type="number" name="quantity" required>
-
-    <button type="submit">Xuất kho</button>
-</form>
+{% block css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/xuat.css') }}">
 {% endblock %}
 
+
+{% block content %}
+<div class="form-card">
+    <h2>📤 Xuất kho theo FEFO</h2>
+
+    <form id="exportForm" action="/export" method="post" class="fefo-form">
+        <div class="form-group">
+            <label>Tên sản phẩm</label>
+            <input name="product" id="productInput" required>
+        </div>
+
+        <div class="form-group">
+            <label>Số lượng xuất</label>
+            <input type="number" name="quantity" id="qtyInput" required>
+        </div>
+
+        <button type="submit" class="btn-primary">🚚 Xuất kho</button>
+    </form>
+
+
+    <div id="aiResult" class="ai-box"></div>
+</div>
+
+<!-- POPUP -->
+<div id="popupWarning" class="popup">
+    <div class="popup-content">
+        <h3>⚠️ Cảnh báo</h3>
+        <p id="popupText"></p>
+        <button onclick="closePopup()">Đã hiểu</button>
+    </div>
+</div>
+
+<script>
+    const stockData = {{ stock_data | tojson }};
+    
+    document.getElementById("exportForm").addEventListener("submit", function(e) {
+        const product = document.getElementById("productInput").value;
+        const qty = parseInt(document.getElementById("qtyInput").value);
+        const stock = stockData[product] || 0;
+    
+        if (qty > stock) {
+            e.preventDefault();
+            document.getElementById("popupText").innerText =
+                `Sản phẩm "${product}" chỉ còn ${stock} trong kho!`;
+            document.getElementById("popupWarning").style.display = "flex";
+        }
+    });
+    
+    function closePopup() {
+        document.getElementById("popupWarning").style.display = "none";
+    }
+</script>
+
+
+{% endblock %}

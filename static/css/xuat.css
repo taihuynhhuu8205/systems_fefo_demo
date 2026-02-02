@@ -1,0 +1,137 @@
+/* Card trung tâm */
+.form-card {
+    max-width: 520px;
+    margin: 60px auto;
+    padding: 30px 35px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+}
+
+/* Tiêu đề */
+.form-card h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #2c3e50;
+}
+
+/* Form */
+.fefo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #34495e;
+}
+
+.form-group input {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 2px rgba(52,152,219,0.2);
+}
+
+/* Nút xuất */
+.btn-primary {
+    margin-top: 10px;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(135deg, #e67e22, #d35400);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Box AI gợi ý */
+.ai-box {
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 12px;
+    background: #f8f9fa;
+    border-left: 5px solid #f39c12;
+    color: #2c3e50;
+    font-size: 14px;
+}
+
+.popup {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.popup-content {
+    background: #fff;
+    padding: 25px 30px;
+    border-radius: 14px;
+    width: 320px;
+    text-align: center;
+    animation: scaleIn 0.3s ease;
+}
+
+.popup-content h3 {
+    color: #e74c3c;
+}
+
+.popup-content button {
+    margin-top: 15px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 8px;
+    background: #e74c3c;
+    color: #fff;
+    cursor: pointer;
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.8); opacity: 0 }
+    to { transform: scale(1); opacity: 1 }
+}
+
+.success-box {
+    margin: 80px auto;
+    width: 420px;
+    background: #ecfdf5;
+    border: 2px solid #22c55e;
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    animation: pop 0.4s ease;
+}
+
+.success-box h2 {
+    color: #16a34a;
+    margin-bottom: 10px;
+}
+
+@keyframes pop {
+    from { transform: scale(0.9); opacity: 0 }
+    to { transform: scale(1); opacity: 1 }
+}
